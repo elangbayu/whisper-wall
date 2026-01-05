@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whisper Wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+      font-family: 'Inter', sans-serif;
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 50px 160px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.4), transparent);
+      background-size: 200px 200px;
+      animation: twinkle 5s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-family: 'Crimson Text', serif;
+      font-size: 3.5rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #fff 0%, #a8a8ff 50%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: #888;
+      font-style: italic;
+      font-family: 'Crimson Text', serif;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compose-area {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    .compose-area textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e0e0e0;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.2rem;
+      resize: none;
+      outline: none;
+      min-height: 80px;
+    }
+
+    .compose-area textarea::placeholder {
+      color: #555;
+      font-style: italic;
+    }
+
+    .compose-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .char-count {
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .char-count.warning {
+      color: #ff6b6b;
+    }
+
+    .whisper-btn {
+      background: linear-gradient(135deg, #4a4a8a 0%, #2a2a5a 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.05em;
+    }
+
+    .whisper-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(74, 74, 138, 0.4);
+    }
+
+    .whisper-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .wall {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .whisper {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .whisper:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .whisper-message {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .whisper-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 15px;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+    }
+
+    .heart-btn:hover {
+      background: rgba(255, 100, 100, 0.1);
+      color: #ff6b6b;
+    }
+
+    .heart-btn.hearted {
+      color: #ff6b6b;
+    }
+
+    .fade-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fade-bar {
+      width: 50px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .fade-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4a4a8a, #8a6aff);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #555;
+      font-style: italic;
+      font-family: 'Crimson Text', serif;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #555;
+    }
+
+    .loading::after {
+      content: '';
+      animation: dots 1.5s infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      color: #444;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .container {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="container">
+    <header>
+      <h1>Whisper Wall</h1>
+      <p class="tagline">Leave a whisper. Watch it fade into the void.</p>
+      <div class="stats">
+        <span class="stat"><span id="active-count">0</span> whispers floating</span>
+        <span class="stat"><span id="heart-count">0</span> hearts given</span>
+      </div>
+    </header>
+
+    <div class="compose-area">
+      <textarea
+        id="message-input"
+        placeholder="What would you like to whisper into the void?"
+        maxlength="280"
+      ></textarea>
+      <div class="compose-footer">
+        <span class="char-count"><span id="char-count">0</span>/280</span>
+        <button class="whisper-btn" id="whisper-btn">Whisper</button>
+      </div>
+    </div>
+
+    <div class="wall" id="whisper-wall">
+      <div class="loading">Listening for whispers</div>
+    </div>
+
+    <footer>
+      Whispers fade over time. Hearts help them linger a little longer.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
